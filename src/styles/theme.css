@@ -1,0 +1,970 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #5B21B6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F3F0FF;
+  --secondary-foreground: #5B21B6;
+  --muted: #F1F5F9;
+  --muted-foreground: #6B7280;
+  --accent: #7C3AED;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E7EB;
+  --input: transparent;
+  --input-background: #F9FAFB;
+  --switch-background: #D1D5DB;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #5B21B6;
+  --chart-1: #5B21B6;
+  --chart-2: #7C3AED;
+  --chart-3: #A78BFA;
+  --chart-4: #22C55E;
+  --chart-5: #3B82F6;
+  --radius: 1rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Semantic status colors */
+  --success: #22C55E;
+  --success-bg: #F0FDF4;
+  --success-text: #15803D;
+  --success-border: #BBF7D0;
+  --warning: #F59E0B;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92400E;
+  --warning-border: #FDE68A;
+  --error: #EF4444;
+  --error-bg: #FEF2F2;
+  --error-text: #991B1B;
+  --error-border: #FECACA;
+  --info: #3B82F6;
+  --info-bg: #EFF6FF;
+  --info-text: #1D4ED8;
+  --info-border: #BFDBFE;
+
+  /* Primary color variants */
+  --primary-light: #EDE9FE;
+  --primary-lighter: #F5F3FF;
+  --primary-border: #C4B5FD;
+  --primary-border-light: #DDD6FE;
+  --primary-dark: #4C1D95;
+  --primary-10: rgba(91, 33, 182, 0.1);
+  --primary-20: rgba(91, 33, 182, 0.2);
+  --primary-30: rgba(91, 33, 182, 0.3);
+  --primary-40: rgba(91, 33, 182, 0.4);
+
+  /* Neutral surfaces */
+  --surface: #F9FAFB;
+  --surface-2: #F3F4F6;
+  --sidebar-color: #111827;
+}
+
+.dark {
+  --background: #0F0F14;
+  --foreground: #F1F5F9;
+  --card: #18181F;
+  --card-foreground: #F1F5F9;
+  --popover: #18181F;
+  --popover-foreground: #F1F5F9;
+  --primary: #7C3AED;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E1A2E;
+  --secondary-foreground: #C4B5FD;
+  --muted: #1E1A2E;
+  --muted-foreground: #9CA3AF;
+  --accent: #7C3AED;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #27272A;
+  --input: #27272A;
+  --ring: #7C3AED;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #7C3AED;
+  --chart-2: #A78BFA;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
+  --chart-5: #3B82F6;
+  --sidebar: #111827;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-primary: #7C3AED;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1C1C2A;
+  --sidebar-accent-foreground: #F1F5F9;
+  --sidebar-border: #27272A;
+  --sidebar-ring: #7C3AED;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-text: var(--success-text);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --color-warning-border: var(--warning-border);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-error-text: var(--error-text);
+  --color-error-border: var(--error-border);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-text: var(--info-text);
+  --color-info-border: var(--info-border);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   THEME TRANSITIONS — targeted crossfade (NO wildcard selector)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-transitioning {
+  transition: background-color 0.4s ease,
+              color 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              opacity 0.4s ease;
+}
+
+.theme-transitioning header,
+.theme-transitioning aside,
+.theme-transitioning main,
+.theme-transitioning .card,
+.theme-transitioning .welcome-banner,
+.theme-transitioning .stat-card-glow,
+.theme-transitioning .chart-card,
+.theme-transitioning .modal-content,
+.theme-transitioning .sidebar-item,
+.theme-transitioning .btn-primary-modern,
+.theme-transitioning button[class*="btn-primary"],
+.theme-transitioning .table-row-modern,
+.theme-transitioning .notif-dropdown,
+.theme-transitioning [class*="dropdown"] {
+  transition: background-color 0.4s ease,
+              background 0.4s ease,
+              color 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              opacity 0.4s ease !important;
+}
+
+.theme-transitioning input,
+.theme-transitioning select,
+.theme-transitioning textarea {
+  transition: background-color 0.4s ease,
+              background 0.4s ease,
+              color 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   NEO MOTION — Futuristic glassmorphism with micro-interactions
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-neo-motion {
+  --background: #EDE9FE;
+  --foreground: #1E1B4B;
+  --card: rgba(255, 255, 255, 0.55);
+  --card-foreground: #1E1B4B;
+  --border: rgba(255, 255, 255, 0.65);
+  --muted: rgba(237, 233, 254, 0.5);
+  --muted-foreground: #4338CA;
+  --input-background: rgba(255, 255, 255, 0.45);
+  --primary: #7C3AED;
+  --sidebar: rgba(17, 24, 39, 0.92);
+  --ring: #7C3AED;
+
+  /* Status colors — glass-tinted variants for Neo Motion */
+  --success: #16A34A;
+  --success-bg: rgba(34, 197, 94, 0.08);
+  --success-text: #166534;
+  --success-border: rgba(34, 197, 94, 0.2);
+  --warning: #D97706;
+  --warning-bg: rgba(245, 158, 11, 0.08);
+  --warning-text: #92400E;
+  --warning-border: rgba(245, 158, 11, 0.2);
+  --error: #DC2626;
+  --error-bg: rgba(239, 68, 68, 0.08);
+  --error-text: #991B1B;
+  --error-border: rgba(239, 68, 68, 0.2);
+  --info: #2563EB;
+  --info-bg: rgba(59, 130, 246, 0.08);
+  --info-text: #1E40AF;
+  --info-border: rgba(59, 130, 246, 0.2);
+
+  /* Primary variants */
+  --primary-light: rgba(237, 233, 254, 0.6);
+  --primary-lighter: rgba(245, 243, 255, 0.5);
+  --primary-border: rgba(196, 181, 253, 0.4);
+  --primary-border-light: rgba(221, 214, 254, 0.4);
+  --primary-dark: #5B21B6;
+  --primary-10: rgba(124, 58, 237, 0.1);
+  --primary-20: rgba(124, 58, 237, 0.2);
+  --primary-30: rgba(124, 58, 237, 0.3);
+  --primary-40: rgba(124, 58, 237, 0.4);
+
+  /* Surfaces — semi-transparent for glass effect */
+  --surface: rgba(255, 255, 255, 0.35);
+  --surface-2: rgba(243, 244, 246, 0.35);
+  --sidebar-color: rgba(17, 24, 39, 0.92);
+}
+
+/* Animated gradient background — GPU-accelerated */
+.theme-neo-motion body,
+.theme-neo-motion #root {
+  background: linear-gradient(135deg, #EDE9FE 0%, #DBEAFE 30%, #FCE7F3 60%, #EDE9FE 100%) !important;
+  background-size: 400% 400% !important;
+  animation: neo-gradient-drift 16s ease infinite !important;
+  background-attachment: fixed !important;
+  will-change: background-position;
+}
+
+@keyframes neo-gradient-drift {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* ══ Glassmorphism cards — enhanced with animated border glow ══ */
+.theme-neo-motion .card {
+  backdrop-filter: blur(24px) saturate(2);
+  -webkit-backdrop-filter: blur(24px) saturate(2);
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    0 4px 16px -4px rgba(91, 33, 182, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease !important;
+}
+
+.theme-neo-motion .card:hover {
+  box-shadow:
+    0 8px 28px -4px rgba(91, 33, 182, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-1px) !important;
+  border-color: rgba(167, 139, 250, 0.3) !important;
+}
+
+/* ══ Floating sidebar with enhanced glass ══ */
+.theme-neo-motion aside:first-of-type {
+  backdrop-filter: blur(28px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.8) !important;
+  background: rgba(17, 24, 39, 0.9) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 4px 0 40px rgba(0, 0, 0, 0.2) !important;
+  will-change: background, box-shadow;
+}
+
+/* Sidebar active glow — enhanced */
+.theme-neo-motion .sidebar-item.active {
+  background: rgba(124, 58, 237, 0.22) !important;
+  box-shadow: inset 0 0 28px rgba(124, 58, 237, 0.12), 0 0 20px rgba(124, 58, 237, 0.08) !important;
+}
+
+.theme-neo-motion .sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ══ Premium buttons with ripple glow ══ */
+.theme-neo-motion .btn-primary-modern,
+.theme-neo-motion button[class*="btn-primary"] {
+  background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%) !important;
+  box-shadow: 0 4px 24px -2px rgba(124, 58, 237, 0.45), 0 0 0 0 rgba(124, 58, 237, 0) !important;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+  transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.theme-neo-motion .btn-primary-modern::after,
+.theme-neo-motion button[class*="btn-primary"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-neo-motion .btn-primary-modern:hover::after,
+.theme-neo-motion button[class*="btn-primary"]:hover::after {
+  opacity: 1;
+}
+
+.theme-neo-motion .btn-primary-modern:hover,
+.theme-neo-motion button[class*="btn-primary"]:hover {
+  box-shadow: 0 6px 24px -4px rgba(124, 58, 237, 0.4), 0 0 16px rgba(59, 130, 246, 0.08) !important;
+  transform: translateY(-1px) !important;
+}
+
+.theme-neo-motion .btn-primary-modern:active,
+.theme-neo-motion button[class*="btn-primary"]:active {
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 0 2px 12px -2px rgba(124, 58, 237, 0.3) !important;
+}
+
+/* ══ Glass inputs — enhanced focus ══ */
+.theme-neo-motion input,
+.theme-neo-motion select,
+.theme-neo-motion textarea {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+}
+
+.theme-neo-motion input:focus,
+.theme-neo-motion select:focus,
+.theme-neo-motion textarea:focus {
+  border-color: #7C3AED !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12), 0 0 28px rgba(124, 58, 237, 0.1) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ══ Welcome banner with animated gradient ══ */
+.theme-neo-motion .welcome-banner {
+  background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 30%, #8B5CF6 60%, #7C3AED 100%) !important;
+  background-size: 300% 300% !important;
+  animation: neo-gradient-drift 10s ease infinite !important;
+  box-shadow: 0 8px 40px -8px rgba(124, 58, 237, 0.35) !important;
+  will-change: background-position;
+}
+
+/* ══ Stat cards with animated gradient border ══ */
+.theme-neo-motion .stat-card-glow {
+  position: relative;
+}
+
+.theme-neo-motion .stat-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.2), rgba(167, 139, 250, 0.2));
+  background-size: 200% 200%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  animation: neo-gradient-drift 6s ease infinite;
+}
+
+.theme-neo-motion .stat-card-glow:hover::before {
+  opacity: 1;
+}
+
+.theme-neo-motion .stat-card-glow:hover {
+  box-shadow:
+    0 8px 28px -6px rgba(124, 58, 237, 0.15),
+    0 2px 8px -2px rgba(59, 130, 246, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══ Chart cards ══ */
+.theme-neo-motion .chart-card {
+  transition: box-shadow 0.35s ease, transform 0.35s ease !important;
+}
+
+.theme-neo-motion .chart-card:hover {
+  box-shadow:
+    0 6px 20px -4px rgba(124, 58, 237, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══ Modals — enhanced glass ══ */
+.theme-neo-motion .modal-content,
+.theme-neo-motion [class*="fixed"] > [class*="rounded-2xl"] {
+  backdrop-filter: blur(28px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.8) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 32px 100px rgba(91, 33, 182, 0.18), 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ══ Tables ══ */
+.theme-neo-motion .table-row-modern:hover {
+  background-color: rgba(124, 58, 237, 0.05) !important;
+}
+
+/* ══ Search bar — animated border ══ */
+.theme-neo-motion header input,
+.theme-neo-motion header [class*="search"] {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+}
+
+.theme-neo-motion header input:focus {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(124, 58, 237, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1), 0 0 24px rgba(124, 58, 237, 0.06) !important;
+}
+
+/* ══ Top nav glass — enhanced ══ */
+.theme-neo-motion header:first-of-type {
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ══ Dropdowns — enhanced glass ══ */
+.theme-neo-motion [class*="dropdown"],
+.theme-neo-motion .notif-dropdown {
+  backdrop-filter: blur(24px) saturate(2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(2) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 20px 60px -8px rgba(91, 33, 182, 0.15), 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ══ Badge accents — pop on hover ══ */
+.theme-neo-motion [class*="rounded-full"][style*="background"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* ══ Focus ring glow — enhanced ══ */
+.theme-neo-motion *:focus-visible {
+  outline: 2px solid #7C3AED !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18) !important;
+}
+
+/* ══ Select dropdowns — glass ══ */
+.theme-neo-motion select {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ══ Status badge pop ══ */
+.theme-neo-motion .badge-modern {
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.theme-neo-motion .badge-modern:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Aurora orb drift animations — GPU-accelerated via CSS */
+@keyframes aurora-orb-drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(40px, -30px); }
+  50% { transform: translate(-20px, 20px); }
+  75% { transform: translate(30px, -10px); }
+}
+
+@keyframes aurora-orb-drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-30px, 20px); }
+  50% { transform: translate(20px, -30px); }
+  75% { transform: translate(-10px, 25px); }
+}
+
+.aurora-orb-1 {
+  animation: aurora-orb-drift-1 20s linear infinite;
+}
+
+.aurora-orb-2 {
+  animation: aurora-orb-drift-2 25s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   AURORA PRO — Enterprise premium dashboard
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-aurora-pro {
+  --background: #0F172A;
+  --foreground: #F1F5F9;
+  --card: rgba(30, 41, 59, 0.75);
+  --card-foreground: #F1F5F9;
+  --popover: rgba(30, 41, 59, 0.95);
+  --popover-foreground: #F1F5F9;
+  --border: rgba(51, 65, 85, 0.6);
+  --muted: rgba(30, 41, 59, 0.6);
+  --muted-foreground: #94A3B8;
+  --input-background: rgba(15, 23, 42, 0.8);
+  --primary: #A78BFA;
+  --primary-foreground: #0F172A;
+  --accent: #06B6D4;
+  --destructive: #EF4444;
+  --ring: #A78BFA;
+  --sidebar: #0B1120;
+  --sidebar-foreground: #CBD5E1;
+  --sidebar-border: rgba(30, 41, 59, 0.8);
+
+  /* Status colors — dark-theme luminous variants */
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.1);
+  --success-text: #6EE7B7;
+  --success-border: rgba(52, 211, 153, 0.2);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.1);
+  --warning-text: #FDE68A;
+  --warning-border: rgba(251, 191, 36, 0.2);
+  --error: #F87171;
+  --error-bg: rgba(248, 113, 113, 0.1);
+  --error-text: #FCA5A5;
+  --error-border: rgba(248, 113, 113, 0.2);
+  --info: #60A5FA;
+  --info-bg: rgba(96, 165, 250, 0.1);
+  --info-text: #93C5FD;
+  --info-border: rgba(96, 165, 250, 0.2);
+
+  /* Primary variants */
+  --primary-light: rgba(167, 139, 250, 0.12);
+  --primary-lighter: rgba(167, 139, 250, 0.06);
+  --primary-border: rgba(167, 139, 250, 0.2);
+  --primary-border-light: rgba(167, 139, 250, 0.15);
+  --primary-dark: #7C3AED;
+  --primary-10: rgba(167, 139, 250, 0.1);
+  --primary-20: rgba(167, 139, 250, 0.2);
+  --primary-30: rgba(167, 139, 250, 0.3);
+  --primary-40: rgba(167, 139, 250, 0.4);
+
+  /* Surfaces — dark translucent */
+  --surface: rgba(30, 41, 59, 0.5);
+  --surface-2: rgba(30, 41, 59, 0.4);
+  --sidebar-color: #0B1120;
+}
+
+/* Aurora gradient background — animated */
+.theme-aurora-pro body,
+.theme-aurora-pro #root {
+  background: linear-gradient(160deg, #0F172A 0%, #1E1B4B 30%, #0F172A 60%, #162032 100%) !important;
+  background-size: 200% 200% !important;
+  animation: aurora-bg-drift 20s ease infinite !important;
+  background-attachment: fixed !important;
+  color: #F1F5F9 !important;
+}
+
+@keyframes aurora-bg-drift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+/* Ambient aurora glow overlay — animated, composited on GPU */
+.theme-aurora-pro #root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124, 58, 237, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(167, 139, 250, 0.04) 0%, transparent 50%);
+  animation: aurora-glow-drift 15s ease infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity;
+}
+
+@keyframes aurora-glow-drift {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.theme-aurora-pro #root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══ Premium dark cards — enhanced with aurora border glow ══ */
+.theme-aurora-pro .card {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border: 1px solid rgba(51, 65, 85, 0.5) !important;
+  box-shadow:
+    0 2px 12px -2px rgba(0, 0, 0, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease !important;
+}
+
+.theme-aurora-pro .card:hover {
+  border-color: rgba(167, 139, 250, 0.2) !important;
+  box-shadow:
+    0 6px 24px -4px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(167, 139, 250, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══ Dark sidebar — enhanced ══ */
+.theme-aurora-pro aside:first-of-type {
+  background: #0B1120 !important;
+  border-right: 1px solid rgba(30, 41, 59, 0.85) !important;
+  box-shadow: 4px 0 36px rgba(0, 0, 0, 0.35) !important;
+  will-change: background;
+}
+
+.theme-aurora-pro .sidebar-item.active {
+  background: rgba(167, 139, 250, 0.14) !important;
+  box-shadow: inset 0 0 28px rgba(167, 139, 250, 0.08), 0 0 20px rgba(167, 139, 250, 0.05) !important;
+}
+
+.theme-aurora-pro .sidebar-item:hover {
+  background: rgba(167, 139, 250, 0.08) !important;
+}
+
+/* ══ Aurora gradient buttons — enhanced ══ */
+.theme-aurora-pro .btn-primary-modern,
+.theme-aurora-pro button[class*="btn-primary"] {
+  background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%) !important;
+  box-shadow: 0 4px 28px -2px rgba(124, 58, 237, 0.5), 0 0 0 0 rgba(6, 182, 212, 0) !important;
+  color: #fff !important;
+  will-change: transform, box-shadow;
+  transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.theme-aurora-pro .btn-primary-modern:hover,
+.theme-aurora-pro button[class*="btn-primary"]:hover {
+  box-shadow: 0 6px 24px -4px rgba(124, 58, 237, 0.45), 0 0 16px rgba(6, 182, 212, 0.08) !important;
+  transform: translateY(-1px) !important;
+}
+
+.theme-aurora-pro .btn-primary-modern:active,
+.theme-aurora-pro button[class*="btn-primary"]:active {
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 0 2px 12px -2px rgba(124, 58, 237, 0.35) !important;
+}
+
+/* ══ Dark inputs — enhanced ══ */
+.theme-aurora-pro input,
+.theme-aurora-pro select,
+.theme-aurora-pro textarea {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(51, 65, 85, 0.55) !important;
+  color: #F1F5F9 !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+}
+
+.theme-aurora-pro input:focus,
+.theme-aurora-pro select:focus,
+.theme-aurora-pro textarea:focus {
+  border-color: #A78BFA !important;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18), 0 0 28px rgba(167, 139, 250, 0.1) !important;
+  background: rgba(15, 23, 42, 0.92) !important;
+}
+
+.theme-aurora-pro input::placeholder,
+.theme-aurora-pro textarea::placeholder {
+  color: #64748B !important;
+}
+
+/* ══ Welcome banner — animated aurora ══ */
+.theme-aurora-pro .welcome-banner {
+  background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 40%, #A78BFA 70%, #7C3AED 100%) !important;
+  background-size: 300% 300% !important;
+  animation: neo-gradient-drift 12s ease infinite !important;
+  box-shadow: 0 8px 48px -8px rgba(124, 58, 237, 0.4) !important;
+  will-change: background-position;
+}
+
+/* ══ Stat cards — aurora glow on hover ══ */
+.theme-aurora-pro .stat-card-glow {
+  position: relative;
+}
+
+.theme-aurora-pro .stat-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(6, 182, 212, 0.15));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.theme-aurora-pro .stat-card-glow:hover::after {
+  opacity: 1;
+}
+
+.theme-aurora-pro .stat-card-glow:hover {
+  box-shadow:
+    0 8px 28px -6px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(167, 139, 250, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══ Chart cards ══ */
+.theme-aurora-pro .chart-card {
+  transition: box-shadow 0.35s ease, transform 0.35s ease !important;
+}
+
+.theme-aurora-pro .chart-card:hover {
+  box-shadow:
+    0 6px 20px -4px rgba(0, 0, 0, 0.3),
+    0 0 16px rgba(167, 139, 250, 0.03) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══ Dark modals — premium ══ */
+.theme-aurora-pro .modal-content,
+.theme-aurora-pro [class*="fixed"] > [class*="rounded-2xl"] {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid rgba(51, 65, 85, 0.6) !important;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65), 0 0 60px rgba(167, 139, 250, 0.05) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* ══ Dark header — enhanced ══ */
+.theme-aurora-pro header:first-of-type {
+  position: relative;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4) !important;
+  box-shadow: 0 1px 16px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ══ Dark search ══ */
+.theme-aurora-pro header input,
+.theme-aurora-pro header [class*="search"] {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border: 1px solid rgba(51, 65, 85, 0.45) !important;
+  color: #F1F5F9 !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+}
+
+.theme-aurora-pro header input:focus {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12) !important;
+}
+
+/* ══ Dark dropdowns — premium ══ */
+.theme-aurora-pro [class*="dropdown"],
+.theme-aurora-pro .notif-dropdown {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid rgba(51, 65, 85, 0.55) !important;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55), 0 0 40px rgba(167, 139, 250, 0.05) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* ══ Tables ══ */
+.theme-aurora-pro .table-row-modern:hover {
+  background-color: rgba(167, 139, 250, 0.05) !important;
+}
+
+/* ══ Override white backgrounds for Aurora ══ */
+.theme-aurora-pro .bg-white {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+.theme-aurora-pro [style*="background: white"],
+.theme-aurora-pro [style*="background:#fff"],
+.theme-aurora-pro [style*="background: #fff"] {
+  background: rgba(30, 41, 59, 0.72) !important;
+}
+
+/* ══ Focus ring — aurora glow ══ */
+.theme-aurora-pro *:focus-visible {
+  outline: 2px solid #A78BFA !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.18) !important;
+}
+
+/* ══ Select dropdowns ══ */
+.theme-aurora-pro select {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ══ Status badge glow ══ */
+.theme-aurora-pro .badge-modern {
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.theme-aurora-pro .badge-modern:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   GLOBAL Z-INDEX — Floating components always above page content
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+[class*="tooltip"],
+[data-state="open"][role="tooltip"] {
+  z-index: 10001 !important;
+}
+
+[role="dialog"],
+[class*="modal"],
+[class*="modal-content"] {
+  z-index: 10002 !important;
+}
+
+[class*="popover"],
+[data-state="open"][role="menu"],
+[role="listbox"] {
+  z-index: 10000 !important;
+}
+
+[class*="select-content"],
+[class*="DatePicker"],
+[class*="date-picker"],
+.react-datepicker-popper {
+  z-index: 10000 !important;
+}
+
+[role="alert"],
+[role="alertdialog"],
+[class*="toast"],
+[data-sonner-toaster] {
+  z-index: 10003 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   MOBILE PERFORMANCE — reduce expensive effects on small screens
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .theme-neo-motion .card,
+  .theme-neo-motion aside:first-of-type,
+  .theme-neo-motion header:first-of-type,
+  .theme-neo-motion .modal-content,
+  .theme-neo-motion [class*="dropdown"],
+  .theme-neo-motion .notif-dropdown {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  .theme-neo-motion .card:hover,
+  .theme-neo-motion .stat-card-glow:hover,
+  .theme-neo-motion .chart-card:hover {
+    transform: none !important;
+  }
+
+  .theme-aurora-pro .card,
+  .theme-aurora-pro .modal-content,
+  .theme-aurora-pro [class*="dropdown"],
+  .theme-aurora-pro .notif-dropdown {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  .theme-aurora-pro .card:hover,
+  .theme-aurora-pro .stat-card-glow:hover,
+  .theme-aurora-pro .chart-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   GLOBAL — Scrollbars, base styles
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 { font-size: var(--text-2xl); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  h2 { font-size: var(--text-xl); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  h3 { font-size: var(--text-lg); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  h4 { font-size: var(--text-base); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  label { font-size: var(--text-base); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  button { font-size: var(--text-base); font-weight: var(--font-weight-medium); line-height: 1.5; }
+  input { font-size: var(--text-base); font-weight: var(--font-weight-normal); line-height: 1.5; }
+}
